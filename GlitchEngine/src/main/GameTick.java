@@ -29,11 +29,19 @@ public class GameTick implements Runnable{
 	
 	@Override
 	public void run() {
-		world.update();
-		if(renderMode == RenderMode.ALWAYS || (renderMode == RenderMode.NOW_OR_NEVER && !currently_rendering)) {
-			System.out.println("Try render");
-			render();
+		try {
+			world.update();
+			if(renderMode == RenderMode.ALWAYS || (renderMode == RenderMode.NOW_OR_NEVER && !currently_rendering)) {
+				System.out.println("Try render");
+				render();
+			}
+		}catch(Throwable t) {
+			handleThrowable(t);
 		}
+	}
+	
+	public void handleThrowable(Throwable t) {
+		//TODO: Summon crash demon
 	}
 	
 	
